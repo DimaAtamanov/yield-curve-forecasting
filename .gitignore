@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Cache
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+catboost_info/
+
+# Experiment
+data/
+results/
+results_*/
+
+# Environment
+.env
+.DS_Store
+.idea/
+.vscode/

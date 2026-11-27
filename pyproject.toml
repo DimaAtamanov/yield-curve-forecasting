@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yield-curve-project"
+version = "0.3.0"
+description = "Прогнозирование кривой доходности U.S. Treasury CMT"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "numpy>=1.26,<3", "pandas>=2.1,<3", "scipy>=1.11,<2",
+    "catboost>=1.2.8,<2", "optuna>=4,<5", "matplotlib>=3.8,<4",
+    "requests>=2.31,<3", "scikit-learn>=1.4,<2", "joblib>=1.3,<2",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab>=4,<5", "ipykernel>=6,<8"]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[project.scripts]
+yield-curve = "yield_curve.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
